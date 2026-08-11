@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>JANKEN — Jack In The Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260509e">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+
+  <!-- BGM mute toggle -->
+  <button id="mute-btn" class="mute-btn" type="button" aria-label="BGMミュート切替">
+    <span id="mute-icon">♪</span>
+  </button>
+
+  <!-- Hidden YouTube player for BGM -->
+  <div id="yt-player" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="logo">
+        <span class="logo-en">JANKEN</span>
+      </h1>
+    </header>
+
+    <!-- Round indicator -->
+    <p class="round-indicator" id="round-indicator">ROUND 1</p>
+
+    <section class="arena">
+      <div class="player player-you">
+        <div class="player-header">
+          <span class="player-label">YOU</span>
+          <span class="crowns" id="crowns-you" aria-label="勝ち数"></span>
+        </div>
+        <div class="hand-card" id="card-you">
+          <img class="hand-img" id="img-you" src="images/rock.jpg" alt="" data-hand="rock">
+        </div>
+      </div>
+
+      <div class="vs">vs</div>
+
+      <div class="player player-cpu">
+        <div class="player-header">
+          <span class="player-label">CPU</span>
+          <span class="crowns" id="crowns-cpu" aria-label="勝ち数"></span>
+        </div>
+        <div class="hand-card" id="card-cpu">
+          <img class="hand-img" id="img-cpu" src="images/rock.jpg" alt="" data-hand="rock">
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="action-btn" class="btn-action" type="button">
+        <span class="btn-label">じゃんけん開始</span>
+        <span class="btn-sublabel">PRESS START</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Result overlay -->
+  <div class="result-overlay" id="result-overlay" aria-hidden="true">
+    <!-- Confetti layer (shown only on match WIN) -->
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+    <div class="result-content">
+      <!-- Match-end portrait (only on match WIN/LOSE) -->
+      <img class="match-img" id="match-img" alt="" src="">
+
+      <!-- Round result thumbnails (only mid-match) -->
+      <div class="result-hands" id="result-hands">
+        <img class="rh-img" id="rh-you" src="images/rock.jpg" alt="">
+        <span class="rh-vs">vs</span>
+        <img class="rh-img" id="rh-cpu" src="images/rock.jpg" alt="">
+      </div>
+
+      <div class="result-prefix" id="result-prefix"></div>
+      <div class="result-text" id="result-text"></div>
+      <div class="match-score" id="match-score"></div>
+      <button class="btn-again" id="btn-again" type="button">次のラウンド</button>
+    </div>
+  </div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js?v=20260509e"></script>
+</body>
+</html>
